@@ -64,6 +64,15 @@ def _live_stage_value(stage: str | None) -> str | None:
     return stage
 
 
+def _country_value(country: str | None) -> str | None:
+    if country is None:
+        return None
+    normalized = country.strip().lower().replace(".", "")
+    if normalized in {"us", "usa", "united states", "united states of america"}:
+        return "USA"
+    return country
+
+
 def _category_terms(category: str | None) -> list[str]:
     if not category:
         return []
@@ -218,13 +227,14 @@ def get_cohort(
 ) -> dict[str, Any]:
     """Return a cohort of companies matching category, funding, geography, and size filters."""
     client = _client_for(mode)
+    search_country = _country_value(country)
     companies_by_domain: dict[str, dict[str, Any]] = {}
     fallbacks_used: list[str] = []
     for stage in _funding_stages(funding_stage):
         strict_companies = client.search_companies(
             category=category,
             funding_stage=stage,
-            country=country,
+            country=search_country,
             headcount_min=headcount_min,
             headcount_max=headcount_max,
             limit=limit,
@@ -242,7 +252,7 @@ def get_cohort(
             filters=_live_category_fallback_filters(
                 category=category,
                 funding_stage=stage,
-                country=country,
+                country=search_country,
                 headcount_min=headcount_min,
                 headcount_max=headcount_max,
             ),
@@ -259,7 +269,7 @@ def get_cohort(
                 client.search_companies(
                     category=None,
                     funding_stage=stage,
-                    country=country,
+                    country=search_country,
                     headcount_min=headcount_min,
                     headcount_max=headcount_max,
                     limit=max(limit * 5, 20),
@@ -278,7 +288,7 @@ def get_cohort(
             "filters": {
                 "category": category,
                 "funding_stage": funding_stage,
-                "country": country,
+                "country": search_country,
                 "headcount_min": headcount_min,
                 "headcount_max": headcount_max,
                 "limit": limit,

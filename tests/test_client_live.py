@@ -147,7 +147,7 @@ def test_get_cohort_uses_live_category_keyword_fallback(monkeypatch) -> None:
     cohort = get_cohort(
         category="AI infrastructure",
         funding_stage="Series A",
-        country="USA",
+        country="United States",
         limit=1,
         mode="live",
     )
@@ -163,7 +163,17 @@ def test_get_cohort_uses_live_category_keyword_fallback(monkeypatch) -> None:
         "type": "=",
         "value": "AI infrastructure",
     }
+    assert first_payload["filters"]["conditions"][2] == {
+        "field": "locations.country",
+        "type": "=",
+        "value": "USA",
+    }
     assert second_payload["filters"]["conditions"][0]["op"] == "or"
+    assert second_payload["filters"]["conditions"][2] == {
+        "field": "locations.country",
+        "type": "=",
+        "value": "USA",
+    }
     assert {
         "field": "taxonomy.categories",
         "type": "(.)",
