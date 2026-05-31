@@ -25,14 +25,17 @@ ENDPOINTS = {
 }
 
 DEFAULT_COMPANY_FIELDS = [
+    "basic_info.industries",
     "basic_info.name",
     "basic_info.primary_domain",
+    "basic_info.description",
     "crustdata_company_id",
     "headcount.total",
     "funding.last_round_type",
     "locations.country",
+    "taxonomy.categories",
     "taxonomy.professional_network_industry",
-    "basic_info.description",
+    "taxonomy.professional_network_specialities",
 ]
 DEFAULT_ENRICH_FIELDS = [
     "basic_info",
@@ -448,6 +451,14 @@ def _normalize_live_company(company: Mapping[str, Any]) -> dict[str, Any]:
     country = locations.get("country")
     if isinstance(country, list):
         country = country[0] if country else ""
+    industries = basic.get("industries") or []
+    categories = taxonomy.get("categories") or []
+    industry = company.get("industry") or taxonomy.get("professional_network_industry", "")
+    if not industry and industries:
+        industry = industries[0]
+    category = company.get("category") or taxonomy.get("professional_network_industry", "")
+    if isinstance(categories, list) and categories:
+        category = ", ".join(str(item) for item in categories)
     return {
         "company_name": company.get("company_name") or basic.get("name", ""),
         "domain": company.get("domain") or basic.get("primary_domain", ""),
@@ -455,14 +466,14 @@ def _normalize_live_company(company: Mapping[str, Any]) -> dict[str, Any]:
         or basic.get("crustdata_company_id")
         or company.get("company_id")
         or 0,
-        "industry": company.get("industry") or taxonomy.get("professional_network_industry", ""),
+        "industry": industry,
         "headcount": company.get("headcount")
         if isinstance(company.get("headcount"), int)
         else headcount.get("total", 0),
         "funding_stage": company.get("funding_stage")
         or _display_funding_stage(funding.get("last_round_type", "")),
         "country": company.get("country") or country or "",
-        "category": company.get("category") or taxonomy.get("professional_network_industry", ""),
+        "category": category,
         "description": company.get("description") or basic.get("description", ""),
     }
 

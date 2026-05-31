@@ -40,6 +40,26 @@ def _live_company_data() -> dict:
     }
 
 
+def _live_ai_company_data() -> dict:
+    return {
+        "crustdata_company_id": 1002,
+        "basic_info": {
+            "name": "Haptik",
+            "primary_domain": "haptik.ai",
+            "description": "Conversational AI platform",
+            "industries": ["Software Development"],
+        },
+        "headcount": {"total": 450},
+        "funding": {"last_round_type": "series_a"},
+        "locations": {"country": "USA"},
+        "taxonomy": {
+            "categories": ["Artificial Intelligence", "Generative AI", "Machine Learning"],
+            "professional_network_industry": "Software Development",
+            "professional_network_specialities": ["AI", "Conversational AI"],
+        },
+    }
+
+
 @respx.mock
 def test_search_companies_uses_documented_envelope_filters_sorts_and_cursor() -> None:
     route = respx.post(f"{BASE_URL}/company/search").mock(
@@ -105,6 +125,50 @@ def test_search_companies_uses_documented_envelope_filters_sorts_and_cursor() ->
             {"field": "headcount.total", "type": "=<", "value": 200},
         ],
     }
+
+
+@respx.mock
+def test_get_cohort_uses_live_category_keyword_fallback(monkeypatch) -> None:
+    monkeypatch.setenv("CRUSTDATA_API_TOKEN", "test-token")
+    route = respx.post(f"{BASE_URL}/company/search").mock(
+        side_effect=[
+            httpx.Response(200, json={"companies": [], "next_cursor": None, "total_count": 0}),
+            httpx.Response(
+                200,
+                json={
+                    "companies": [_live_ai_company_data()],
+                    "next_cursor": None,
+                    "total_count": 1,
+                },
+            ),
+        ]
+    )
+
+    cohort = get_cohort(
+        category="AI infrastructure",
+        funding_stage="Series A",
+        country="USA",
+        limit=1,
+        mode="live",
+    )
+
+    assert cohort["search_strategy"] == "strict_with_fallbacks"
+    assert cohort["fallbacks_used"] == ["category_keyword_search"]
+    assert cohort["companies"][0]["domain"] == "haptik.ai"
+    assert "Artificial Intelligence" in cohort["companies"][0]["category"]
+    first_payload = _json(route.calls[0].request)
+    second_payload = _json(route.calls[1].request)
+    assert first_payload["filters"]["conditions"][0] == {
+        "field": "taxonomy.professional_network_industry",
+        "type": "=",
+        "value": "AI infrastructure",
+    }
+    assert second_payload["filters"]["conditions"][0]["op"] == "or"
+    assert {
+        "field": "taxonomy.categories",
+        "type": "(.)",
+        "value": "Artificial Intelligence",
+    } in second_payload["filters"]["conditions"][0]["conditions"]
 
 
 @respx.mock

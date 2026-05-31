@@ -55,6 +55,104 @@ def _funding_stages(funding_stage: str | list[str] | None) -> list[str | None]:
     return [f"Series {part.strip()}" for part in cleaned.split("/") if part.strip()]
 
 
+def _live_stage_value(stage: str | None) -> str | None:
+    if stage is None:
+        return None
+    normalized = stage.strip().lower().replace("-", " ").replace("_", " ")
+    if normalized.startswith("series "):
+        return normalized.replace(" ", "_")
+    return stage
+
+
+def _category_terms(category: str | None) -> list[str]:
+    if not category:
+        return []
+    terms = [category]
+    lowered = category.lower()
+    if "ai" in lowered or "artificial intelligence" in lowered:
+        terms.extend(["AI", "Artificial Intelligence", "Machine Learning", "Generative AI"])
+    if "infrastructure" in lowered:
+        terms.extend(["Infrastructure", "Developer Tools", "Cloud Computing"])
+    return list(dict.fromkeys(term for term in terms if term.strip()))
+
+
+def _condition_group(conditions: list[dict[str, Any]], op: str = "and") -> dict[str, Any]:
+    if len(conditions) == 1:
+        return conditions[0]
+    return {"op": op, "conditions": conditions}
+
+
+def _live_category_fallback_filters(
+    *,
+    category: str,
+    funding_stage: str | None,
+    country: str | None,
+    headcount_min: int | None,
+    headcount_max: int | None,
+) -> dict[str, Any]:
+    category_conditions = []
+    for term in _category_terms(category):
+        category_conditions.extend(
+            [
+                {"field": "taxonomy.categories", "type": "(.)", "value": term},
+                {
+                    "field": "taxonomy.professional_network_specialities",
+                    "type": "(.)",
+                    "value": term,
+                },
+            ]
+        )
+
+    conditions: list[dict[str, Any]] = [_condition_group(category_conditions, op="or")]
+    live_stage = _live_stage_value(funding_stage)
+    if live_stage:
+        conditions.append({"field": "funding.last_round_type", "type": "=", "value": live_stage})
+    if country:
+        conditions.append({"field": "locations.country", "type": "=", "value": country})
+    if headcount_min is not None:
+        conditions.append({"field": "headcount.total", "type": "=>", "value": headcount_min})
+    if headcount_max is not None:
+        conditions.append({"field": "headcount.total", "type": "=<", "value": headcount_max})
+    return _condition_group(conditions)
+
+
+def _category_score(company: dict[str, Any], category: str | None) -> int:
+    terms = [term.lower() for term in _category_terms(category)]
+    if not terms:
+        return 0
+    text = " ".join(
+        str(company.get(field, ""))
+        for field in ("company_name", "domain", "industry", "category", "description")
+    ).lower()
+    score = 0
+    for term in terms:
+        if term in text:
+            score += 10 if term == str(category).lower() else 4
+        else:
+            score += sum(1 for piece in term.split() if len(piece) > 2 and piece in text)
+    return score
+
+
+def _rank_by_category(
+    companies: list[dict[str, Any]], category: str | None
+) -> list[dict[str, Any]]:
+    return sorted(
+        companies,
+        key=lambda company: (_category_score(company, category), company.get("headcount", 0)),
+        reverse=True,
+    )
+
+
+def _append_unique(
+    companies_by_domain: dict[str, dict[str, Any]],
+    companies: list[dict[str, Any]],
+) -> None:
+    for company in companies:
+        domain = company.get("domain")
+        if domain:
+            companies_by_domain[domain] = company
+
+
 def _identify_company(client: CrustdataClient, company: str) -> dict[str, Any]:
     company = company.strip()
     if "." in company:
@@ -121,21 +219,62 @@ def get_cohort(
     """Return a cohort of companies matching category, funding, geography, and size filters."""
     client = _client_for(mode)
     companies_by_domain: dict[str, dict[str, Any]] = {}
+    fallbacks_used: list[str] = []
     for stage in _funding_stages(funding_stage):
-        for company in client.search_companies(
+        strict_companies = client.search_companies(
             category=category,
             funding_stage=stage,
             country=country,
             headcount_min=headcount_min,
             headcount_max=headcount_max,
             limit=limit,
-        ):
-            companies_by_domain[company["domain"]] = company
+        )
+        _append_unique(companies_by_domain, strict_companies)
+        if client.is_mock or not category or len(companies_by_domain) >= limit:
+            continue
+
+        fallback_companies = client.search_companies(
+            category=None,
+            funding_stage=None,
+            country=None,
+            headcount_min=None,
+            headcount_max=None,
+            filters=_live_category_fallback_filters(
+                category=category,
+                funding_stage=stage,
+                country=country,
+                headcount_min=headcount_min,
+                headcount_max=headcount_max,
+            ),
+            limit=max(limit * 3, 10),
+        )
+        if fallback_companies:
+            fallbacks_used.append("category_keyword_search")
+            _append_unique(companies_by_domain, _rank_by_category(fallback_companies, category))
+
+    if not client.is_mock and category and len(companies_by_domain) < limit:
+        broad_companies: list[dict[str, Any]] = []
+        for stage in _funding_stages(funding_stage):
+            broad_companies.extend(
+                client.search_companies(
+                    category=None,
+                    funding_stage=stage,
+                    country=country,
+                    headcount_min=headcount_min,
+                    headcount_max=headcount_max,
+                    limit=max(limit * 5, 20),
+                )
+            )
+        if broad_companies:
+            fallbacks_used.append("broad_ranked_search")
+            _append_unique(companies_by_domain, _rank_by_category(broad_companies, category))
 
     companies = list(companies_by_domain.values())[:limit]
     return _jsonable(
         {
             "mode": _mode_for(client),
+            "search_strategy": "strict" if not fallbacks_used else "strict_with_fallbacks",
+            "fallbacks_used": list(dict.fromkeys(fallbacks_used)),
             "filters": {
                 "category": category,
                 "funding_stage": funding_stage,
