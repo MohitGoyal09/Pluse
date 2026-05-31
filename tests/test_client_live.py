@@ -31,10 +31,10 @@ def _live_company_data() -> dict:
         "basic_info": {
             "name": "Acme AI",
             "primary_domain": "acmeai.example",
-            "short_description": "Enterprise inference platform",
+            "description": "Enterprise inference platform",
         },
         "headcount": {"total": 142},
-        "funding": {"latest_round_stage": "Series A"},
+        "funding": {"last_round_type": "series_a"},
         "locations": {"country": ["USA"]},
         "taxonomy": {"professional_network_industry": "AI infrastructure"},
     }
@@ -99,8 +99,8 @@ def test_search_companies_uses_documented_envelope_filters_sorts_and_cursor() ->
                 "type": "=",
                 "value": "AI infrastructure",
             },
-            {"field": "funding.latest_round_stage", "type": "=", "value": "Series A"},
-            {"field": "locations.country", "type": "in", "value": ["USA"]},
+            {"field": "funding.last_round_type", "type": "=", "value": "series_a"},
+            {"field": "locations.country", "type": "=", "value": "USA"},
             {"field": "headcount.total", "type": "=>", "value": 50},
             {"field": "headcount.total", "type": "=<", "value": 200},
         ],
@@ -261,6 +261,22 @@ def test_live_tool_get_cohort_and_snapshot_use_adapted_responses(monkeypatch) ->
             ],
         )
     )
+    jobs_route = respx.post(f"{BASE_URL}/job/search").mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "job_listings": [
+                    {
+                        "job_details": {"title": "Sales Engineer"},
+                        "company": {"basic_info": {"primary_domain": "acmeai.example"}},
+                        "location": {"raw": "San Francisco, CA"},
+                    }
+                ],
+                "next_cursor": None,
+                "total_count": 1,
+            },
+        )
+    )
 
     cohort = get_cohort(mode="live", limit=1)
     snapshot = get_company_snapshot("acmeai.example", mode="live")
@@ -270,6 +286,8 @@ def test_live_tool_get_cohort_and_snapshot_use_adapted_responses(monkeypatch) ->
     assert search_route.called
     assert identify_route.called
     assert enrich_route.called
+    assert jobs_route.called
+    assert snapshot["snapshot"]["jobs"]["open_roles_by_department"]["sales"] == 1
 
 
 @respx.mock

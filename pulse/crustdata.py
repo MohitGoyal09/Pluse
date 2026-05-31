@@ -29,10 +29,10 @@ DEFAULT_COMPANY_FIELDS = [
     "basic_info.primary_domain",
     "crustdata_company_id",
     "headcount.total",
-    "funding.latest_round_stage",
+    "funding.last_round_type",
     "locations.country",
     "taxonomy.professional_network_industry",
-    "basic_info.short_description",
+    "basic_info.description",
 ]
 DEFAULT_ENRICH_FIELDS = [
     "basic_info",
@@ -45,7 +45,13 @@ DEFAULT_ENRICH_FIELDS = [
     "news",
     "web_traffic",
 ]
-DEFAULT_JOB_FIELDS = ["company", "title", "location", "department"]
+DEFAULT_JOB_FIELDS = [
+    "company.basic_info.name",
+    "company.basic_info.primary_domain",
+    "job_details.title",
+    "location.raw",
+    "location.country",
+]
 DEFAULT_PEOPLE_FIELDS = ["company", "author", "role", "text"]
 DEFAULT_WEB_FIELDS = ["title", "source", "url", "summary"]
 
@@ -351,14 +357,14 @@ def _search_filter_group(
     if params.get("funding_stage"):
         conditions.append(
             {
-                "field": "funding.latest_round_stage",
+                "field": "funding.last_round_type",
                 "type": "=",
-                "value": params["funding_stage"],
+                "value": _live_funding_stage(params["funding_stage"]),
             }
         )
     if params.get("country"):
         conditions.append(
-            {"field": "locations.country", "type": "in", "value": [params["country"]]}
+            {"field": "locations.country", "type": "=", "value": params["country"]}
         )
     if params.get("headcount_min") is not None:
         conditions.append(
@@ -453,11 +459,29 @@ def _normalize_live_company(company: Mapping[str, Any]) -> dict[str, Any]:
         "headcount": company.get("headcount")
         if isinstance(company.get("headcount"), int)
         else headcount.get("total", 0),
-        "funding_stage": company.get("funding_stage") or funding.get("latest_round_stage", ""),
+        "funding_stage": company.get("funding_stage")
+        or _display_funding_stage(funding.get("last_round_type", "")),
         "country": company.get("country") or country or "",
         "category": company.get("category") or taxonomy.get("professional_network_industry", ""),
-        "description": company.get("description") or basic.get("short_description", ""),
+        "description": company.get("description") or basic.get("description", ""),
     }
+
+
+def _live_funding_stage(stage: Any) -> Any:
+    if not isinstance(stage, str):
+        return stage
+    normalized = stage.strip().lower().replace("-", " ").replace("_", " ")
+    if normalized.startswith("series "):
+        return normalized.replace(" ", "_")
+    return stage
+
+
+def _display_funding_stage(stage: Any) -> str:
+    if not isinstance(stage, str):
+        return ""
+    if stage.startswith("series_"):
+        return f"Series {stage.removeprefix('series_').upper()}"
+    return stage
 
 
 def _live_snapshot_from_company_data(company: Mapping[str, Any]) -> dict[str, Any]:

@@ -76,10 +76,13 @@ def _snapshot_for(client: CrustdataClient, company: str) -> dict[str, Any]:
         enriched = client.enrich_company(domain=identified.get("domain"))
     raw_company = enriched.get("company") or identified
     raw_snapshot = enriched.get("snapshot") or {}
+    jobs = enriched.get("jobs", [])
+    if not client.is_mock and raw_company.get("crustdata_company_id"):
+        jobs = client.search_jobs(company_id=raw_company["crustdata_company_id"], limit=25)
     return format_company_snapshot(
         raw_company,
         raw_snapshot,
-        jobs=enriched.get("jobs", []),
+        jobs=jobs,
         people=enriched.get("people", []),
         web_mentions=enriched.get("web_mentions", []),
     )
