@@ -1,0 +1,310 @@
+{
+  "cohort": {
+    "companies": [
+      {
+        "category": "AI infrastructure",
+        "company_name": "Acme AI",
+        "country": "USA",
+        "crustdata_company_id": 1001,
+        "description": "Enterprise inference platform for regulated teams",
+        "domain": "acmeai.example",
+        "funding_stage": "Series A",
+        "headcount": 142,
+        "industry": "AI infrastructure"
+      },
+      {
+        "category": "AI infrastructure",
+        "company_name": "VectorLake",
+        "country": "USA",
+        "crustdata_company_id": 1002,
+        "description": "Vector database and retrieval tooling for AI teams",
+        "domain": "vectorlake.example",
+        "funding_stage": "Series A",
+        "headcount": 86,
+        "industry": "AI infrastructure"
+      },
+      {
+        "category": "AI infrastructure",
+        "company_name": "ModelForge",
+        "country": "USA",
+        "crustdata_company_id": 1005,
+        "description": "Model tooling lab exploring evals, fine-tuning, and agent workflows",
+        "domain": "modelforge.example",
+        "funding_stage": "Series A",
+        "headcount": 64,
+        "industry": "AI infrastructure"
+      },
+      {
+        "category": "AI infrastructure",
+        "company_name": "GuardRail Systems",
+        "country": "USA",
+        "crustdata_company_id": 1003,
+        "description": "Enterprise AI safety, policy, and compliance controls",
+        "domain": "guardrailsystems.example",
+        "funding_stage": "Series B",
+        "headcount": 214,
+        "industry": "AI infrastructure"
+      },
+      {
+        "category": "AI infrastructure",
+        "company_name": "InferenceStack",
+        "country": "USA",
+        "crustdata_company_id": 1004,
+        "description": "Managed inference reliability platform",
+        "domain": "inferencestack.example",
+        "funding_stage": "Series B",
+        "headcount": 171,
+        "industry": "AI infrastructure"
+      }
+    ],
+    "count": 5,
+    "filters": {
+      "category": "AI infrastructure",
+      "country": "USA",
+      "funding_stage": [
+        "Series A",
+        "Series B"
+      ],
+      "headcount_max": null,
+      "headcount_min": null,
+      "limit": 5
+    },
+    "mode": "mock"
+  },
+  "cohort_brief": {
+    "cohort": "USA AI infrastructure cohort",
+    "companies_analyzed": 5,
+    "cross_company_pattern": "The cohort separates into technical builders, GTM scalers, enterprise operators, and companies with unresolved mixed signals.",
+    "most_interesting_companies": [
+      {
+        "company": "Acme AI",
+        "entry_point": "Target revenue leadership, sales engineering, and RevOps around buyer enablement.",
+        "phase": "gtm_expansion",
+        "signal_quality": "high"
+      },
+      {
+        "company": "VectorLake",
+        "entry_point": "Approach product, engineering, or founder teams with developer and research leverage.",
+        "phase": "research_building",
+        "signal_quality": "medium"
+      },
+      {
+        "company": "ModelForge",
+        "entry_point": "Use a discovery-led entry point and validate whether the team is prioritizing product, GTM, or operations.",
+        "phase": "unclear",
+        "signal_quality": "medium"
+      },
+      {
+        "company": "GuardRail Systems",
+        "entry_point": "Lead with security, compliance, implementation, or customer success leverage.",
+        "phase": "enterprise_expansion",
+        "signal_quality": "medium"
+      },
+      {
+        "company": "InferenceStack",
+        "entry_point": "Prioritize operations, platform, support, and finance leaders with efficiency messaging.",
+        "phase": "operationalizing",
+        "signal_quality": "high"
+      }
+    ],
+    "phase_distribution": {
+      "enterprise_expansion": 1,
+      "gtm_expansion": 1,
+      "operationalizing": 1,
+      "research_building": 1,
+      "unclear": 1
+    },
+    "top_phase_shifts": [
+      {
+        "company": "Acme AI",
+        "confidence": 94,
+        "domain": "acmeai.example",
+        "evidence": [
+          "Sales roles dominate the current hiring slate.",
+          "Sales headcount has accelerated."
+        ],
+        "phase": "gtm_expansion"
+      },
+      {
+        "company": "InferenceStack",
+        "confidence": 94,
+        "domain": "inferencestack.example",
+        "evidence": [
+          "Operations roles dominate open hiring.",
+          "Operations is a large share of the team."
+        ],
+        "phase": "operationalizing"
+      },
+      {
+        "company": "GuardRail Systems",
+        "confidence": 75,
+        "domain": "guardrailsystems.example",
+        "evidence": [
+          "External or hiring signals reference enterprise adoption.",
+          "Sales and post-sale operations are both hiring."
+        ],
+        "phase": "enterprise_expansion"
+      },
+      {
+        "company": "VectorLake",
+        "confidence": 73,
+        "domain": "vectorlake.example",
+        "evidence": [
+          "Research roles are open.",
+          "Research is a large share of the current team."
+        ],
+        "phase": "research_building"
+      }
+    ]
+  },
+  "company_briefs": [
+    {
+      "company": "Acme AI",
+      "confidence_score": 94,
+      "domain": "acmeai.example",
+      "entry_point": "Target revenue leadership, sales engineering, and RevOps around buyer enablement.",
+      "evidence": [
+        "Sales roles dominate the current hiring slate.",
+        "Sales headcount has accelerated.",
+        "Sales hiring is at least as heavy as engineering hiring.",
+        "Role titles and messaging show GTM buildout.",
+        "Acme AI is Series A with 142 employees.",
+        "Open roles: {'sales': 4, 'engineering': 2, 'research': 1, 'product': 0, 'operations': 0}.",
+        "UNTRUSTED_EXTERNAL_WEB_SUMMARY: The launch emphasizes procurement-ready reporting and enterprise sales support.",
+        "UNTRUSTED_EXTERNAL_EXEC_POST: Enterprise teams need inference that explains performance, cost, and reliability in buyer-ready terms."
+      ],
+      "founder_alignment": "UNTRUSTED_EXTERNAL_EXEC_POST: Maya Shah (Founder): Enterprise teams need inference that explains performance, cost, and reliability in buyer-ready terms.",
+      "gap_analysis": "The company appears to be converting product traction into repeatable sales motion.",
+      "phase": "gtm_expansion",
+      "phase_evidence": "Sales roles dominate the current hiring slate. Sales headcount has accelerated.",
+      "signal_quality": "high",
+      "trajectory": "Series A company with 142 employees and ['Enterprise Account Executive', 'Sales Engineer', 'RevOps Analyst'] as notable open roles."
+    },
+    {
+      "company": "VectorLake",
+      "confidence_score": 73,
+      "domain": "vectorlake.example",
+      "entry_point": "Approach product, engineering, or founder teams with developer and research leverage.",
+      "evidence": [
+        "Research roles are open.",
+        "Research is a large share of the current team.",
+        "Research headcount is growing quickly.",
+        "Public or hiring language is research-heavy.",
+        "VectorLake is Series A with 86 employees.",
+        "Open roles: {'sales': 0, 'engineering': 2, 'research': 1, 'product': 2, 'operations': 0}.",
+        "UNTRUSTED_EXTERNAL_WEB_SUMMARY: The company is winning developer attention through technical benchmarks.",
+        "UNTRUSTED_EXTERNAL_EXEC_POST: We are still obsessed with retrieval quality, architecture, and developer workflows before scaling go-to-market."
+      ],
+      "founder_alignment": "UNTRUSTED_EXTERNAL_EXEC_POST: Noah Park (CEO): We are still obsessed with retrieval quality, architecture, and developer workflows before scaling go-to-market.",
+      "gap_analysis": "The company is still concentrating on technical depth, product shape, and proof points.",
+      "phase": "research_building",
+      "phase_evidence": "Research roles are open. Research is a large share of the current team.",
+      "signal_quality": "medium",
+      "trajectory": "Series A company with 86 employees and ['Staff Backend Engineer', 'Search Infrastructure Engineer', 'Research Scientist, Retrieval'] as notable open roles."
+    }
+  ],
+  "job_comparison": {
+    "comparisons": [
+      {
+        "company_name": "Acme AI",
+        "domain": "acmeai.example",
+        "engineering_open_roles": 2,
+        "notable_titles": [
+          "Enterprise Account Executive",
+          "Sales Engineer",
+          "RevOps Analyst",
+          "Strategic SDR",
+          "ML Inference Engineer",
+          "Distributed Systems Engineer"
+        ],
+        "operations_open_roles": 0,
+        "phase_hint": "gtm_expansion",
+        "product_open_roles": 0,
+        "research_open_roles": 1,
+        "sales_open_roles": 4,
+        "sales_to_engineering_open_role_ratio": 2.0
+      },
+      {
+        "company_name": "VectorLake",
+        "domain": "vectorlake.example",
+        "engineering_open_roles": 2,
+        "notable_titles": [
+          "Staff Backend Engineer",
+          "Search Infrastructure Engineer",
+          "Research Scientist, Retrieval",
+          "Product Manager, Developer Experience",
+          "Developer Advocate"
+        ],
+        "operations_open_roles": 0,
+        "phase_hint": "research_building",
+        "product_open_roles": 2,
+        "research_open_roles": 1,
+        "sales_open_roles": 0,
+        "sales_to_engineering_open_role_ratio": 0.0
+      },
+      {
+        "company_name": "ModelForge",
+        "domain": "modelforge.example",
+        "engineering_open_roles": 1,
+        "notable_titles": [
+          "Research Scientist, Agents",
+          "Founding Account Executive",
+          "Product Engineer",
+          "Evals Engineer"
+        ],
+        "operations_open_roles": 0,
+        "phase_hint": "unclear",
+        "product_open_roles": 0,
+        "research_open_roles": 2,
+        "sales_open_roles": 1,
+        "sales_to_engineering_open_role_ratio": 1.0
+      },
+      {
+        "company_name": "GuardRail Systems",
+        "domain": "guardrailsystems.example",
+        "engineering_open_roles": 1,
+        "notable_titles": [
+          "Enterprise Account Executive",
+          "Solutions Engineer",
+          "Customer Success Manager",
+          "Security Compliance Lead",
+          "Implementation Consultant",
+          "Policy Engine Engineer"
+        ],
+        "operations_open_roles": 3,
+        "phase_hint": "enterprise_expansion",
+        "product_open_roles": 0,
+        "research_open_roles": 0,
+        "sales_open_roles": 2,
+        "sales_to_engineering_open_role_ratio": 2.0
+      },
+      {
+        "company_name": "InferenceStack",
+        "domain": "inferencestack.example",
+        "engineering_open_roles": 1,
+        "notable_titles": [
+          "Site Reliability Engineer",
+          "Support Engineering Manager",
+          "Finance Operations Lead",
+          "Platform Engineer",
+          "Enterprise Support Engineer"
+        ],
+        "operations_open_roles": 4,
+        "phase_hint": "operationalizing",
+        "product_open_roles": 0,
+        "research_open_roles": 0,
+        "sales_open_roles": 0,
+        "sales_to_engineering_open_role_ratio": 0.0
+      }
+    ],
+    "count": 5,
+    "mode": "mock",
+    "totals": {
+      "engineering": 7,
+      "operations": 7,
+      "product": 2,
+      "research": 4,
+      "sales": 7
+    }
+  }
+}

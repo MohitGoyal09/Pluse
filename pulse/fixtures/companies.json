@@ -1,0 +1,57 @@
+[
+  {
+    "company_name": "Acme AI",
+    "domain": "acmeai.example",
+    "crustdata_company_id": 1001,
+    "industry": "AI infrastructure",
+    "headcount": 142,
+    "funding_stage": "Series A",
+    "country": "USA",
+    "category": "AI infrastructure",
+    "description": "Enterprise inference platform for regulated teams"
+  },
+  {
+    "company_name": "VectorLake",
+    "domain": "vectorlake.example",
+    "crustdata_company_id": 1002,
+    "industry": "AI infrastructure",
+    "headcount": 86,
+    "funding_stage": "Series A",
+    "country": "USA",
+    "category": "AI infrastructure",
+    "description": "Vector database and retrieval tooling for AI teams"
+  },
+  {
+    "company_name": "GuardRail Systems",
+    "domain": "guardrailsystems.example",
+    "crustdata_company_id": 1003,
+    "industry": "AI infrastructure",
+    "headcount": 214,
+    "funding_stage": "Series B",
+    "country": "USA",
+    "category": "AI infrastructure",
+    "description": "Enterprise AI safety, policy, and compliance controls"
+  },
+  {
+    "company_name": "InferenceStack",
+    "domain": "inferencestack.example",
+    "crustdata_company_id": 1004,
+    "industry": "AI infrastructure",
+    "headcount": 171,
+    "funding_stage": "Series B",
+    "country": "USA",
+    "category": "AI infrastructure",
+    "description": "Managed inference reliability platform"
+  },
+  {
+    "company_name": "ModelForge",
+    "domain": "modelforge.example",
+    "crustdata_company_id": 1005,
+    "industry": "AI infrastructure",
+    "headcount": 64,
+    "funding_stage": "Series A",
+    "country": "USA",
+    "category": "AI infrastructure",
+    "description": "Model tooling lab exploring evals, fine-tuning, and agent workflows"
+  }
+]

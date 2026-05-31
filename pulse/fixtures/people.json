@@ -1,0 +1,7 @@
+[
+  {"company_domain": "acmeai.example", "author": "Maya Shah", "role": "Founder", "text": "Enterprise teams need inference that explains performance, cost, and reliability in buyer-ready terms."},
+  {"company_domain": "vectorlake.example", "author": "Noah Park", "role": "CEO", "text": "We are still obsessed with retrieval quality, architecture, and developer workflows before scaling go-to-market."},
+  {"company_domain": "guardrailsystems.example", "author": "Elena Morris", "role": "Founder", "text": "AI governance is moving from experimentation to procurement, security review, and implementation at global enterprises."},
+  {"company_domain": "inferencestack.example", "author": "Ravi Menon", "role": "COO", "text": "Reliability, support, and cost controls are now the center of our customer promise."},
+  {"company_domain": "modelforge.example", "author": "Clara Nguyen", "role": "Founder", "text": "We are testing several paths: evals infrastructure, agent fine-tuning, and a narrow enterprise workflow."}
+]

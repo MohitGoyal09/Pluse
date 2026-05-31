@@ -1,0 +1,33 @@
+[
+  {"company_domain": "acmeai.example", "title": "Enterprise Account Executive", "location": "New York, NY", "department": "sales"},
+  {"company_domain": "acmeai.example", "title": "Sales Engineer", "location": "San Francisco, CA", "department": "sales"},
+  {"company_domain": "acmeai.example", "title": "RevOps Analyst", "location": "Remote US", "department": "sales"},
+  {"company_domain": "acmeai.example", "title": "Strategic SDR", "location": "Boston, MA", "department": "sales"},
+  {"company_domain": "acmeai.example", "title": "ML Inference Engineer", "location": "San Francisco, CA", "department": "engineering"},
+  {"company_domain": "acmeai.example", "title": "Distributed Systems Engineer", "location": "Remote US", "department": "engineering"},
+  {"company_domain": "acmeai.example", "title": "Research Scientist, Evals", "location": "San Francisco, CA", "department": "research"},
+
+  {"company_domain": "vectorlake.example", "title": "Staff Backend Engineer", "location": "Seattle, WA", "department": "engineering"},
+  {"company_domain": "vectorlake.example", "title": "Search Infrastructure Engineer", "location": "Seattle, WA", "department": "engineering"},
+  {"company_domain": "vectorlake.example", "title": "Research Scientist, Retrieval", "location": "Remote US", "department": "research"},
+  {"company_domain": "vectorlake.example", "title": "Product Manager, Developer Experience", "location": "Remote US", "department": "product"},
+  {"company_domain": "vectorlake.example", "title": "Developer Advocate", "location": "Remote US", "department": "product"},
+
+  {"company_domain": "guardrailsystems.example", "title": "Enterprise Account Executive", "location": "New York, NY", "department": "sales"},
+  {"company_domain": "guardrailsystems.example", "title": "Solutions Engineer", "location": "Remote US", "department": "sales"},
+  {"company_domain": "guardrailsystems.example", "title": "Customer Success Manager", "location": "Austin, TX", "department": "operations"},
+  {"company_domain": "guardrailsystems.example", "title": "Security Compliance Lead", "location": "Washington, DC", "department": "operations"},
+  {"company_domain": "guardrailsystems.example", "title": "Implementation Consultant", "location": "Remote US", "department": "operations"},
+  {"company_domain": "guardrailsystems.example", "title": "Policy Engine Engineer", "location": "San Francisco, CA", "department": "engineering"},
+
+  {"company_domain": "inferencestack.example", "title": "Site Reliability Engineer", "location": "Remote US", "department": "operations"},
+  {"company_domain": "inferencestack.example", "title": "Support Engineering Manager", "location": "Denver, CO", "department": "operations"},
+  {"company_domain": "inferencestack.example", "title": "Finance Operations Lead", "location": "Remote US", "department": "operations"},
+  {"company_domain": "inferencestack.example", "title": "Platform Engineer", "location": "Remote US", "department": "engineering"},
+  {"company_domain": "inferencestack.example", "title": "Enterprise Support Engineer", "location": "Remote US", "department": "operations"},
+
+  {"company_domain": "modelforge.example", "title": "Research Scientist, Agents", "location": "San Francisco, CA", "department": "research"},
+  {"company_domain": "modelforge.example", "title": "Founding Account Executive", "location": "New York, NY", "department": "sales"},
+  {"company_domain": "modelforge.example", "title": "Product Engineer", "location": "Remote US", "department": "engineering"},
+  {"company_domain": "modelforge.example", "title": "Evals Engineer", "location": "Remote US", "department": "research"}
+]

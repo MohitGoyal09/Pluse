@@ -1,0 +1,7 @@
+[
+  {"company_domain": "acmeai.example", "title": "Acme AI launches enterprise inference console", "source": "Tech Wire", "url": "https://example.com/acme-enterprise", "summary": "The launch emphasizes procurement-ready reporting and enterprise sales support."},
+  {"company_domain": "vectorlake.example", "title": "VectorLake publishes retrieval benchmark", "source": "AI Systems Weekly", "url": "https://example.com/vectorlake-benchmark", "summary": "The company is winning developer attention through technical benchmarks."},
+  {"company_domain": "guardrailsystems.example", "title": "GuardRail Systems signs financial services partnership", "source": "Enterprise AI Daily", "url": "https://example.com/guardrail-bank", "summary": "The partnership highlights compliance review, implementation, and customer success needs."},
+  {"company_domain": "inferencestack.example", "title": "InferenceStack expands reliability program", "source": "Infra Notes", "url": "https://example.com/inferencestack-reliability", "summary": "The company is adding operational controls for production inference workloads."},
+  {"company_domain": "modelforge.example", "title": "ModelForge experiments with agent evals product", "source": "Founder Notes", "url": "https://example.com/modelforge-evals", "summary": "Signals remain mixed between research, product exploration, and first sales motion."}
+]

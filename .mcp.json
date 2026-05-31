@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "pulse": {
+      "command": "uv",
+      "args": ["run", "pulse-mcp"],
+      "env": {
+        "CRUSTDATA_API_TOKEN": "${CRUSTDATA_API_TOKEN}"
+      }
+    }
+  }
+}

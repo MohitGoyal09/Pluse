@@ -1,0 +1,32 @@
+[
+  {
+    "domain": "acmeai.example",
+    "team_shape": {"engineering_pct": 58, "sales_pct": 9, "product_pct": 5, "research_pct": 14, "operations_pct": 6},
+    "growth": {"headcount_6mo_pct": 18, "engineering_6mo_pct": 4, "sales_6mo_pct": 52, "research_6mo_pct": 10, "product_6mo_pct": 0, "operations_6mo_pct": 12},
+    "web_traffic_mom_pct": 31
+  },
+  {
+    "domain": "vectorlake.example",
+    "team_shape": {"engineering_pct": 62, "sales_pct": 4, "product_pct": 10, "research_pct": 18, "operations_pct": 4},
+    "growth": {"headcount_6mo_pct": 15, "engineering_6mo_pct": 22, "sales_6mo_pct": 5, "research_6mo_pct": 28, "product_6mo_pct": 18, "operations_6mo_pct": 4},
+    "web_traffic_mom_pct": 14
+  },
+  {
+    "domain": "guardrailsystems.example",
+    "team_shape": {"engineering_pct": 42, "sales_pct": 18, "product_pct": 8, "research_pct": 9, "operations_pct": 13},
+    "growth": {"headcount_6mo_pct": 24, "engineering_6mo_pct": 14, "sales_6mo_pct": 44, "research_6mo_pct": 8, "product_6mo_pct": 12, "operations_6mo_pct": 31},
+    "web_traffic_mom_pct": 38
+  },
+  {
+    "domain": "inferencestack.example",
+    "team_shape": {"engineering_pct": 48, "sales_pct": 10, "product_pct": 7, "research_pct": 8, "operations_pct": 19},
+    "growth": {"headcount_6mo_pct": 20, "engineering_6mo_pct": 9, "sales_6mo_pct": 12, "research_6mo_pct": 3, "product_6mo_pct": 6, "operations_6mo_pct": 45},
+    "web_traffic_mom_pct": 22
+  },
+  {
+    "domain": "modelforge.example",
+    "team_shape": {"engineering_pct": 44, "sales_pct": 8, "product_pct": 6, "research_pct": 24, "operations_pct": 5},
+    "growth": {"headcount_6mo_pct": 9, "engineering_6mo_pct": 10, "sales_6mo_pct": 20, "research_6mo_pct": 18, "product_6mo_pct": 0, "operations_6mo_pct": 4},
+    "web_traffic_mom_pct": -3
+  }
+]
