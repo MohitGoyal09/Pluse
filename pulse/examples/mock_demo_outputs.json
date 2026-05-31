@@ -306,5 +306,12 @@
       "research": 4,
       "sales": 7
     }
-  }
+  },
+  "reasoning_trace": [
+    "[pulse] -> get_cohort(funding_stage=[\"Series A\", \"Series B\"], category=\"AI infrastructure\")",
+    "[pulse] -> compare_cohort_jobs(companies=5)",
+    "[pulse] -> classify_company_phase(each company)",
+    "[pulse] -> generate_company_brief(top 2)",
+    "[pulse] -> generate_cohort_brief(cohort)"
+  ]
 }

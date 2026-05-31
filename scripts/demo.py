@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -19,6 +20,14 @@ DEFAULT_OUTPUT_DIR = PROJECT_ROOT / "pulse/examples"
 
 def run_demo(write_examples: bool = True, output_dir: Path = DEFAULT_OUTPUT_DIR) -> dict[str, Any]:
     output_dir = _safe_output_dir(output_dir)
+    trace = [
+        "[pulse] -> get_cohort("
+        'funding_stage=["Series A", "Series B"], category="AI infrastructure")',
+        "[pulse] -> compare_cohort_jobs(companies=5)",
+        "[pulse] -> classify_company_phase(each company)",
+        "[pulse] -> generate_company_brief(top 2)",
+        "[pulse] -> generate_cohort_brief(cohort)",
+    ]
     cohort = get_cohort(funding_stage=["Series A", "Series B"], limit=5, mode="mock")
     domains = [company["domain"] for company in cohort["companies"]]
     jobs = compare_cohort_jobs(companies=domains, mode="mock")
@@ -28,6 +37,7 @@ def run_demo(write_examples: bool = True, output_dir: Path = DEFAULT_OUTPUT_DIR)
     cohort_brief = generate_cohort_brief(companies=domains, mode="mock")["brief"]
 
     outputs = {
+        "reasoning_trace": trace,
         "cohort": cohort,
         "job_comparison": jobs,
         "cohort_brief": cohort_brief,
@@ -83,6 +93,8 @@ def main() -> None:
     args = parser.parse_args()
 
     outputs = run_demo(write_examples=not args.no_write, output_dir=Path(args.output_dir))
+    for step in outputs["reasoning_trace"]:
+        print(step, file=sys.stderr)
     phase_distribution = outputs["cohort_brief"]["phase_distribution"]
     top_shifts = outputs["cohort_brief"]["top_phase_shifts"]
 

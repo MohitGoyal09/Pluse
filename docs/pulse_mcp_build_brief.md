@@ -143,17 +143,16 @@ This is the most important framing.
 
 Crustdata is trying to be the way AI agents interface with business information on the internet. The old workflow was human search plus manual analysis. The new workflow is agent search plus structured data plus reasoning plus action.
 
-## 5. Competitor Artifact: Tripwire
+## 5. Competitor Artifact: Signal-Driven SDR Agent
 
-Tripwire is a public project built for the same Crustdata hiring prompt:
+A public competitor project built for the same Crustdata hiring prompt takes a focused
+signal-driven SDR angle.
 
-https://github.com/kedarvartak/tripwire
-
-Tripwire's one-line idea:
+Its one-line idea:
 
 > A signal-driven AI SDR agent built on Crustdata + Claude, packaged as an MCP server.
 
-Tripwire watches for buying signals:
+The project watches for buying signals:
 
 - new VP of Sales
 - funding round
@@ -166,7 +165,7 @@ Then Claude:
 - explains why now matters
 - drafts personalized outbound
 
-Tripwire's strengths:
+Competitor strengths:
 
 - MCP-native
 - no separate web app
@@ -178,11 +177,11 @@ Tripwire's strengths:
 - polished README
 - narrow enough to demo well
 
-Tripwire's key insight:
+Key insight:
 
 > Crustdata's moat is not just data access; it is freshness and change detection.
 
-Tripwire's limitations:
+Limitations:
 
 - it is mostly one workflow: AI SDR buying signals
 - it is narrow in customer surface
@@ -193,9 +192,9 @@ Tripwire's limitations:
 
 ## 6. Pulse Differentiation
 
-Do not clone Tripwire.
+Do not clone a signal-driven SDR workflow.
 
-Tripwire asks:
+That workflow asks:
 
 > Is this company showing buying intent right now?
 
@@ -203,7 +202,7 @@ Pulse asks:
 
 > What is this company trying to become, and what does that imply?
 
-Tripwire is an SDR signal agent.
+The competitor pattern is an SDR signal agent.
 
 Pulse is a cohort-level organizational intelligence layer for Claude.
 
@@ -347,7 +346,7 @@ pulse/
 │   └── test_demo_outputs.py
 ├── docs/
 │   ├── crustdata_context.md
-│   ├── tripwire_competitor.md
+│   ├── competitor_context.md
 │   ├── product_thesis.md
 │   └── live_api_assumptions.md
 ├── scripts/
@@ -503,7 +502,7 @@ Returns sorted table:
 ]
 ```
 
-This is a key differentiator from Crustdata's native MCP and Tripwire. It gives Claude cross-company context.
+This is a key differentiator from Crustdata's native MCP and SDR signal tools. It gives Claude cross-company context.
 
 ### Tool 4: `classify_company_phase`
 
@@ -786,7 +785,7 @@ Must include:
 
 - one-line pitch
 - why this exists
-- how it differs from Tripwire
+- how it differs from signal-driven SDR tools
 - quickstart under 60 seconds
 - mock mode explanation
 - Claude Code MCP setup
@@ -910,7 +909,7 @@ Exit criteria:
 
 - reviewer can understand and run in under 2 minutes
 - tests pass
-- README differentiates from Tripwire clearly
+- README differentiates from signal-driven SDR tools clearly
 
 ## 20. Non-Goals
 
@@ -918,7 +917,7 @@ Do not build:
 
 - a full CRM
 - a generic dashboard
-- a Tripwire clone
+- an SDR signal-tool clone
 - a broad agent framework
 - a LangChain/CrewAI multi-agent system
 - a complex database-backed product
@@ -939,7 +938,7 @@ The project is successful if:
 - it runs without API keys in mock mode
 - it exposes MCP tools Claude can call
 - it clearly uses Crustdata concepts
-- it differentiates from Tripwire
+- it differentiates from signal-driven SDR tools
 - it supports cohort-level analysis
 - it produces a convincing company intelligence brief
 - it includes tests
@@ -971,4 +970,3 @@ Give the next agent this instruction:
 ```text
 Read /Users/mohit/pulse_mcp_build_brief.md fully. Then create a new repo/package for Pulse in the current workspace. Build the MCP-native mock-mode MVP first: fixtures, models, mock client, cohort tools, phase classifier, brief generator, tests, README, and .mcp.json. Do not require Crustdata or Anthropic keys for the first demo. Use current Crustdata docs endpoint names in live-mode scaffolding and clearly mark live API assumptions.
 ```
-
