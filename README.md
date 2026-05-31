@@ -1,5 +1,9 @@
 # Pulse for Crustdata
 
+<p align="center">
+  <img src="docs/demo.gif" alt="Pulse MCP live Crustdata demo in Codex" width="100%">
+</p>
+
 > Cohort-level company intelligence for Claude, built as a Python/FastMCP server on top of
 > Crustdata-style company, jobs, people, and web evidence.
 
